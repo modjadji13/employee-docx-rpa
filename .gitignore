@@ -1,0 +1,13 @@
+.idea/
+.vscode/
+target/
+build/
+.env
+.venv/
+__pycache__/
+*.pyc
+.m2repo/
+node_modules/
+dist/
+storage/
+leave-core-api/storage/

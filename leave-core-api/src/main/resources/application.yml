@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: leave-core-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/leave_agent}
+    username: ${SPRING_DATASOURCE_USERNAME:leave_agent}
+    password: ${SPRING_DATASOURCE_PASSWORD:leave_agent}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SPRING_MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${SPRING_MAIL_SMTP_STARTTLS:false}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+leave:
+  agent:
+    base-url: ${LEAVE_AGENT_BASE_URL:http://localhost:8090}
+  storage:
+    root: ${LEAVE_STORAGE_ROOT:storage}
+  policy:
+    sick-note-threshold-days: 2
+    family-document-required: true
+
+logging:
+  level:
+    com.example.leave: INFO
+
