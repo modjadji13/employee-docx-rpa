@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>leave-core-api</artifactId>
+    <artifactId>employee-docx-rpa-core-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>leave-core-api</name>
-    <description>Core leave agent API</description>
+    <name>employee-docx-rpa-core-api</name>
+    <description>Employee Docx RPA core API</description>
 
     <properties>
         <java.version>21</java.version>
@@ -82,4 +82,3 @@
         </plugins>
     </build>
 </project>
-

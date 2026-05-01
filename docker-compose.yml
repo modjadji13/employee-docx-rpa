@@ -10,9 +10,9 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  leave-agent-service:
+  employee-docx-rpa-agent-service:
     build:
-      context: ./leave-agent-service
+      context: ./employee-docx-rpa-agent-service
     environment:
       AGENT_HOST: ${AGENT_HOST:-0.0.0.0}
       AGENT_PORT: ${AGENT_PORT:-8090}
@@ -20,17 +20,17 @@ services:
     ports:
       - "8090:8090"
 
-  leave-core-api:
+  employee-docx-rpa-core-api:
     build:
-      context: ./leave-core-api
+      context: ./employee-docx-rpa-core-api
     depends_on:
       - postgres
-      - leave-agent-service
+      - employee-docx-rpa-agent-service
     environment:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://postgres:5432/leave_agent}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-leave_agent}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-leave_agent}
-      LEAVE_AGENT_BASE_URL: ${LEAVE_AGENT_BASE_URL:-http://leave-agent-service:8090}
+      LEAVE_AGENT_BASE_URL: ${LEAVE_AGENT_BASE_URL:-http://employee-docx-rpa-agent-service:8090}
       LEAVE_STORAGE_ROOT: ${LEAVE_STORAGE_ROOT:-/app/storage}
       SERVER_PORT: ${SERVER_PORT:-8080}
     ports:
@@ -38,11 +38,11 @@ services:
     volumes:
       - ./storage:/app/storage
 
-  leave-dashboard:
+  employee-docx-rpa-dashboard:
     build:
-      context: ./leave-dashboard
+      context: ./employee-docx-rpa-dashboard
     depends_on:
-      - leave-core-api
+      - employee-docx-rpa-core-api
     ports:
       - "4173:80"
     environment:
