@@ -2,14 +2,14 @@
 
 Multi-service employee document automation system built around:
 
-- `leave-core-api`: Spring Boot service that owns business state and final decisions
-- `leave-agent-service`: Python agent service that extracts leave data and reviews documents
-- `leave-dashboard`: React HR dashboard for intake testing and request review
+- `employee-docx-rpa-core-api`: Spring Boot service that owns business state and final decisions
+- `employee-docx-rpa-agent-service`: Python agent service that extracts leave data and reviews documents
+- `employee-docx-rpa-dashboard`: React HR dashboard for intake testing and request review
 - `postgres`: database for employees, requests, documents, audits, and agent runs
 
 ## Services
 
-### `leave-core-api`
+### `employee-docx-rpa-core-api`
 
 Responsibilities:
 
@@ -19,7 +19,7 @@ Responsibilities:
 - apply deterministic leave-policy rules
 - expose HR APIs
 
-### `leave-agent-service`
+### `employee-docx-rpa-agent-service`
 
 Responsibilities:
 
@@ -64,13 +64,13 @@ http://localhost:4173
 employee-docx-rpa/
 +-- docker-compose.yml
 +-- .env.example
-+-- leave-core-api/
++-- employee-docx-rpa-core-api/
 |   +-- pom.xml
 |   `-- src/
-+-- leave-dashboard/
++-- employee-docx-rpa-dashboard/
 |   +-- package.json
 |   `-- src/
-`-- leave-agent-service/
+`-- employee-docx-rpa-agent-service/
     +-- requirements.txt
     `-- app/
 ```

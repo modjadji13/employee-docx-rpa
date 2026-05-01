@@ -87,7 +87,7 @@ export default function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">Google-AI-ready leave automation</p>
-          <h1>Leave Agent Control Room</h1>
+          <h1>Employee Docx RPA Control Room</h1>
           <p className="hero-copy">
             Intake, document review, policy decisions, and HR overrides in one place.
           </p>
@@ -214,4 +214,3 @@ function Detail({ label, value }) {
     </div>
   );
 }
-
